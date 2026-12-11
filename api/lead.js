@@ -3,8 +3,6 @@ export default async function handler(req, res) {
   const origin = `https://${req.headers['x-forwarded-host'] || req.headers.host}`;
   if (req.headers.origin !== origin) return res.status(403).json({ error: 'Submit from the Desi Dragon website.' });
   if (!req.headers['content-type']?.startsWith('application/json')) return res.status(415).json({ error: 'Invalid submission.' });
-  const webhook = process.env.GHL_WEBHOOK_URL;
-  if (!webhook) return res.status(503).json({ error: 'Inquiries are temporarily unavailable.' });
   const body = req.body;
   const field = (key, max) => typeof body?.[key] === 'string' ? body[key].trim().slice(0, max) : '';
   const name = field('name', 120), email = field('email', 254), phone = field('phone', 40);
@@ -12,13 +10,22 @@ export default async function handler(req, res) {
   if (!name || !/^\S+@\S+\.\S+$/.test(email) || !['Opening updates', 'Chef / kitchen opportunity', 'Catering interest', 'Other inquiry'].includes(interest))
     return res.status(400).json({ error: 'Check the required fields.' });
   if (link) { try { if (!['http:', 'https:'].includes(new URL(link).protocol)) throw new Error(); } catch { return res.status(400).json({ error: 'Enter a valid website link.' }); } }
+  const routes = {
+  "Opening updates": "opening_updates",
+  "Chef / kitchen opportunity": "hiring",
+  "Catering interest": "catering",
+  "Other inquiry": "general"
+};
+  const route = routes[interest];
+  const webhook = process.env[`GHL_WEBHOOK_${route.toUpperCase()}_URL`] || process.env.GHL_WEBHOOK_URL;
+  if (!webhook) return res.status(503).json({ error: "Inquiries are temporarily unavailable." });
   let page;
   try { page = new URL(field('page_url', 500)); } catch { return res.status(400).json({ error: 'Invalid page.' }); }
   if (page.origin !== origin) return res.status(400).json({ error: 'Invalid page.' });
   try {
     const response = await fetch(webhook, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, phone, interest, message, link, brand: 'Desi Dragon', form_name: 'Website inquiry', page_url: page.href }),
+      body: JSON.stringify({ name, email, phone, interest, inquiry_route: route, message, link, brand: 'Desi Dragon', form_name: 'Website inquiry', page_url: page.href }),
       signal: AbortSignal.timeout(10000),
     });
     if (!response.ok) throw new Error('Delivery failed');
