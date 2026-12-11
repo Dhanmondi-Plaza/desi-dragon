@@ -1,0 +1,54 @@
+/* The dish photograph and the restaurant name share a single opening spread. */
+.dragon {
+  --paper: #171211;
+  --ink: #fff3de;
+  --line: #645047;
+  --card: #251c19;
+  --muted: #d1beb0;
+  --accent: #efba79;
+  --onaccent: #211511;
+}
+.dragon .header { background: #100d0d; }
+.dragon .topline { background: #321814; color: #ffddae; }
+.dragon .nav { min-height: 64px; }
+.dragon .hero {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  align-content: end;
+  justify-items: center;
+  grid-template-columns: 1fr;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  min-height: clamp(560px, 77svh, 820px);
+  padding: clamp(150px, 29vh, 300px) 20px 38px;
+  text-align: center;
+  background: #100d0b;
+}
+.dragon .hero > div { width: min(100%, 820px); }
+.dragon .hero .product-hero { position: absolute; z-index: -1; inset: 0; margin: 0; }
+.dragon .hero .product-hero img {
+  width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover;
+  object-position: center 49%; animation: none;
+}
+.dragon .product-hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, #100d0b05, #100d0b22 20%, #100d0bdb 64%, #100d0b 96%);
+}
+.dragon .product-hero figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.dragon .hero h1 { margin: 0 auto; font-size: clamp(2.5rem, 5.8vw, 5.4rem); text-wrap: balance; }
+.dragon .hero .eyebrow { color: #ffdfa9; margin: 0 0 14px; }
+.dragon .hero .lead { max-width: 54ch; margin: 14px auto 0; }
+.dragon .hero .actions { justify-content: center; margin-top: 20px; }
+.dragon .button { border-radius: 2px; }
+.dragon #concept .section-head { align-items: center; margin-bottom: 0; }
+.dragon #concept h2 { color: #efba79; }
+.dragon .footer { background: #0d0b0a; color: #f5e5d5; }
+.dragon input,.dragon select,.dragon textarea { color-scheme: dark; }
+.dragon input::placeholder,.dragon textarea::placeholder { color: #bcae9f; }
+@media (max-width: 760px) {
+  .dragon .hero { min-height: 560px; padding: 204px 22px 38px; }
+  .dragon .hero .product-hero img { object-position: 54% 40%; }
+  .dragon .hero .actions .button { flex: initial; }
+  .dragon .nav { min-height: 60px; padding-block: 8px; }
+}
