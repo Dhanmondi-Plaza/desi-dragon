@@ -77,3 +77,9 @@ body { padding-bottom: 0; }
   .header .menu { grid-column: 2; grid-row: 1; padding-inline: 10px; min-height: 44px; }
   #connect.section { padding-top: 32px; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dragon .hero .product-hero { overflow: hidden; }
+  .dragon .hero .product-hero img { transform-origin: 57% 40%; animation: wok-closeup 1800ms cubic-bezier(.19,.7,.2,1) both; }
+  @keyframes wok-closeup { from { transform: scale(1.14) translateY(2%); } to { transform: none; } }
+}
