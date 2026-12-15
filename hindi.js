@@ -1,4 +1,4 @@
-Object.assign(window.SITE_TRANSLATIONS.hi ||= {}, {
+Object.assign(window.SITE_TRANSLATIONS.hi ||= {}, {"Part of DM Plaza":"DM Plaza का हिस्सा","Explore brands ↗":"ब्रांड देखें ↗","Privacy":"गोपनीयता","Terms":"शर्तें","Careers":"करियर",
   "Skip to content": "सीधे मुख्य सामग्री पर जाएँ",
   "Coming soon to DM Plaza · Opening date to be confirmed":"जल्द ही डीएम प्लाज़ा में · खुलने की तारीख़ अभी तय नहीं है",
   "Menu": "मेन्यू",
